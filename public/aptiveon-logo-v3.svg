@@ -1,0 +1,30 @@
+<svg width="100%" viewBox="95 58 465 158" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>Aptiveon brand logo v3</title>
+
+  <!-- Outer thin ring -->
+  <circle cx="168" cy="133" r="62" fill="none" stroke="#185FA5" stroke-width="1"/>
+  <!-- Main ring -->
+  <circle cx="168" cy="133" r="48" fill="none" stroke="#85B7EB" stroke-width="2"/>
+  <!-- Inner filled circle -->
+  <circle cx="168" cy="133" r="18" fill="#042C53"/>
+  <!-- Inner white core -->
+  <circle cx="168" cy="133" r="8" fill="#E6F1FB"/>
+
+  <!-- Orbit path: ellipse tilted -->
+  <ellipse cx="168" cy="133" rx="62" ry="20" fill="none" stroke="#378ADD" stroke-width="1.5" transform="rotate(-35 168 133)" stroke-dasharray="6 4"/>
+
+  <!-- Orbiting dot -->
+  <circle cx="213" cy="96" r="6" fill="#378ADD"/>
+  <!-- Trailing dots -->
+  <circle cx="204" cy="88" r="3" fill="#85B7EB" opacity="0.6"/>
+  <circle cx="196" cy="82" r="1.5" fill="#85B7EB" opacity="0.3"/>
+
+  <!-- WORDMARK -->
+  <text x="258" y="163" font-family="'DM Sans', sans-serif" font-size="54" font-weight="600" fill="#B5D4F4">aptiveon</text>
+
+  <!-- Underline accent -->
+  <rect x="258" y="176" width="60" height="2.5" rx="1.5" fill="#378ADD"/>
+
+  <!-- Tagline -->
+  <text x="259" y="204" font-family="'DM Sans', sans-serif" font-size="12" font-weight="200" fill="#85B7EB">BUILT FOR WHAT'S NEXT</text>
+</svg>

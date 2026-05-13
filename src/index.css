@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* ── Backgrounds — crisp, airy light ── */
+  --bg:      #f7f9fc;          /* Crisp off-white page base             */
+  --bg-2:    #ffffff;          /* Pure white alt sections               */
+  --bg-3:    #fef3f7;          /* Soft blush tint                       */
+
+  /* ── Vibrant Brand Palette ── */
+  --coral:      #ff2d55;       /* Electric Coral — primary CTA          */
+  --coral-deep: #c0143c;       /* Deep Crimson — hover depth            */
+  --violet:     #c084fc;       /* Soft Lilac Violet — secondary         */
+  --indigo:     #818cf8;       /* Bright Periwinkle Indigo              */
+
+  /* ── Legacy pink aliases ── */
+  --pink:       #ff2d55;
+  --pink-deep:  #c0143c;
+
+  /* ── Electric Blue / Teal ── */
+  --blue:       #0ea5e9;       /* Bright Sky Blue                       */
+  --blue-light: #38bdf8;       /* Light Sky Blue                        */
+  --blue-dim:   rgba(14,165,233,0.12);
+  --cyan:       #00d4aa;       /* Vibrant Teal-Mint                     */
+  --cyan-light: #40e0c8;       /* Mint Foam                             */
+  --deep-blue:  #818cf8;       /* Bright Periwinkle deep                */
+  --green:      #00c853;       /* Vivid Emerald                         */
+
+  /* ── Text — deep night tones, not navy ── */
+  --text:   #1a1a2e;           /* Deep Night — primary text             */
+  --text-2: #4a4a6a;           /* Slate Violet — secondary              */
+  --text-3: #8888aa;           /* Muted Lavender — muted                */
+
+  /* ── Surface ── */
+  --border:   rgba(26,26,46,0.10);
+  --card-bg:  rgba(255,255,255,0.96);
+  --radius:    16px;
+  --radius-sm: 10px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg, canvas { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  text-align: left;
+  border: none;
+  min-height: 100svh;
+}
+
+::selection { background: rgba(255,45,85,0.18); }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--indigo); border-radius: 3px; }

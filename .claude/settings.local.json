@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173)",
+      "PowerShell(Start-Process \"http://localhost:5173\")",
+      "Bash(npm install *)",
+      "Bash(node -e \"const l = require\\('./node_modules/lucide-react/dist/cjs/lucide-react.js'\\); const keys = Object.keys\\(l\\).filter\\(k => /git|twitter|x|linkedin/i.test\\(k\\)\\); console.log\\(keys.slice\\(0,20\\)\\)\")",
+      "Bash(node -e \"const l = require\\('./node_modules/lucide-react/dist/cjs/lucide-react.js'\\); const keys = Object.keys\\(l\\).filter\\(k => /^\\(Github|Twitter|Linkedin|Globe|Link|Share|ExternalLink\\)/i.test\\(k\\) && !k.endsWith\\('Icon'\\)\\); console.log\\(keys\\)\")",
+      "Bash(node screenshot.mjs)",
+      "WebFetch(domain:www.youtube.com)",
+      "PowerShell(Get-Process *)",
+      "Bash(npx tsc *)",
+      "Bash(node -e ' *)",
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(grep -v \"//.*http\")",
+      "Bash(gh auth *)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)"
+    ]
+  }
+}

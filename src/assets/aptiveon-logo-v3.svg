@@ -1,0 +1,51 @@
+<svg width="100%" viewBox="88 52 478 164" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>Aptiveon brand logo</title>
+  <defs>
+    <filter id="glow-ring" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-dot" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="core-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#E8F4FF"/>
+      <stop offset="100%" stop-color="#7EC8F4"/>
+    </radialGradient>
+    <radialGradient id="inner-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#0A3A6B"/>
+      <stop offset="100%" stop-color="#062244"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer thin ring — more vibrant -->
+  <circle cx="168" cy="134" r="63" fill="none" stroke="#1A7FCC" stroke-width="1.2" opacity="0.65"/>
+  <!-- Main ring — bright blue with glow -->
+  <circle cx="168" cy="134" r="48" fill="none" stroke="#56AEF0" stroke-width="2.2" filter="url(#glow-ring)" opacity="0.9"/>
+  <!-- Inner filled circle — deep navy gradient -->
+  <circle cx="168" cy="134" r="18" fill="url(#inner-grad)"/>
+  <!-- Inner core — bright glowing white -->
+  <circle cx="168" cy="134" r="7.5" fill="url(#core-grad)" filter="url(#glow-ring)"/>
+
+  <!-- Orbit path: angled dashed ellipse — electric blue -->
+  <ellipse cx="168" cy="134" rx="63" ry="21" fill="none" stroke="#2196F3" stroke-width="1.6"
+    transform="rotate(-35 168 134)" stroke-dasharray="7 4" opacity="0.75"/>
+
+  <!-- Orbiting dot — bright neon glow -->
+  <circle cx="214" cy="95" r="7" fill="#38BDF8" filter="url(#glow-dot)"/>
+  <!-- Trailing dots fading -->
+  <circle cx="204" cy="87" r="3.5" fill="#56AEF0" opacity="0.55"/>
+  <circle cx="196" cy="81"  r="1.8" fill="#90D0F8" opacity="0.28"/>
+
+  <!-- WORDMARK — brighter white-blue -->
+  <text x="258" y="162" font-family="'DM Sans', 'Inter', system-ui, sans-serif"
+    font-size="54" font-weight="600" fill="#D6EEFF" letter-spacing="-1">Aptiveon</text>
+
+  <!-- Underline accent -->
+  <rect x="258" y="175" width="64" height="2.5" rx="1.5" fill="#2196F3" opacity="0.85"/>
+
+  <!-- Tagline -->
+  <text x="259" y="202" font-family="'DM Sans', 'Inter', system-ui, sans-serif"
+    font-size="12" font-weight="300" fill="#7EB8E8" letter-spacing="1.5">BUILT FOR WHAT'S NEXT</text>
+</svg>
