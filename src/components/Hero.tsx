@@ -53,7 +53,7 @@ const SPHERE_PALETTES: [number, number, number][] = [
   [79,  70,  229],  // indigo
   [6,   182, 212],  // cyan
   [20,  184, 166],  // teal
-  [99,  102, 241],  // violet-blue
+  [30,  64,  175],  // deep blue
   [2,   132, 199],  // deep sky
   [16,  185, 129],  // emerald
 ]

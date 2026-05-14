@@ -162,7 +162,7 @@ function TeamScreenshot() {
       <div className="sc-team-bottom-stats">
         <div className="sc-team-stat"><span className="sc-ts-n">200+</span><span>engineers worldwide</span></div>
         <div className="sc-team-stat"><span className="sc-ts-n" style={{ color: '#10b981' }}>Day 1</span><span>production access</span></div>
-        <div className="sc-team-stat"><span className="sc-ts-n" style={{ color: '#a78bfa' }}>Remote</span><span>first culture</span></div>
+        <div className="sc-team-stat"><span className="sc-ts-n" style={{ color: '#60a5fa' }}>Remote</span><span>first culture</span></div>
       </div>
     </div>
   )
@@ -182,7 +182,7 @@ const slides = [
     title: 'Intelligence at your\nfingertips.',
     desc: 'Embed an AI assistant that learns from your docs, codebase, and team knowledge — and gives real answers instantly.',
     features: ['Natural language queries', 'Auto-ingests your docs', 'Context-aware responses', 'Slack & Teams integration'],
-    accent: '#8b5cf6',
+    accent: '#1d4ed8',
     Visual: KnowledgeScreenshot,
   },
   {

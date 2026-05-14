@@ -5,7 +5,7 @@ import type { LucideIcon } from 'lucide-react'
 
 const SOURCES: { Icon: LucideIcon; label: string; color: string }[] = [
   { Icon: Zap,       label: 'Webhooks',       color: '#3b82f6' },
-  { Icon: Globe,     label: 'REST / GraphQL', color: '#8b5cf6' },
+  { Icon: Globe,     label: 'REST / GraphQL', color: '#2563eb' },
   { Icon: Database,  label: 'Databases',      color: '#0ea5e9' },
   { Icon: FileUp,    label: 'File Uploads',   color: '#10b981' },
   { Icon: Clock,     label: 'Scheduled Jobs', color: '#f59e0b' },
@@ -14,7 +14,7 @@ const SOURCES: { Icon: LucideIcon; label: string; color: string }[] = [
 
 const OUTPUTS: { Icon: LucideIcon; label: string; color: string }[] = [
   { Icon: Mail,       label: 'Notifications', color: '#3b82f6' },
-  { Icon: Link2,      label: 'CRM & Sales',   color: '#8b5cf6' },
+  { Icon: Link2,      label: 'CRM & Sales',   color: '#2563eb' },
   { Icon: GitBranch,  label: 'CI/CD Deploys', color: '#0ea5e9' },
   { Icon: BarChart2,  label: 'Reports & BI',  color: '#10b981' },
   { Icon: Shield,     label: 'Security SOC',  color: '#f59e0b' },
@@ -23,7 +23,7 @@ const OUTPUTS: { Icon: LucideIcon; label: string; color: string }[] = [
 
 const ENGINE_LAYERS = [
   { label: 'Event Router',   accent: '#3b82f6' },
-  { label: 'AI / ML Core',   accent: '#8b5cf6' },
+  { label: 'AI / ML Core',   accent: '#2563eb' },
   { label: 'Rules Engine',   accent: '#0ea5e9' },
   { label: 'Transform Layer',accent: '#10b981' },
   { label: 'Queue & Retry',  accent: '#f59e0b' },
