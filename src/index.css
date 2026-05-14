@@ -8,25 +8,25 @@
 
 :root {
   /* ── 3 Core Colors ──────────────────────────────── */
-  --bg:     #030b14;           /* Space black                           */
+  --bg:     #f7f9fc;           /* Off-white light surface               */
   --accent: #0ea5e9;           /* Sky blue — the one brand colour       */
-  --fg:     #f0f6ff;           /* Near-white                            */
+  --fg:     #0f172a;           /* Near-black                            */
 
-  /* ── Surfaces (tints of --bg + --accent) ── */
-  --bg-2:   #081525;           /* Card / section surface                */
-  --bg-3:   #0d1e38;           /* Elevated surface                      */
+  /* ── Surfaces ── */
+  --bg-2:   #ffffff;           /* Card / section surface                */
+  --bg-3:   #eef2f7;           /* Elevated surface                      */
 
-  /* ── Text hierarchy (tints of --fg) ── */
-  --text:   #f0f6ff;
-  --text-2: rgba(240,246,255,0.62);
-  --text-3: rgba(240,246,255,0.35);
+  /* ── Text hierarchy ── */
+  --text:   #0f172a;
+  --text-2: rgba(15,23,42,0.60);
+  --text-3: rgba(15,23,42,0.38);
 
   /* ── Accent tints ── */
   --accent-dim:  rgba(14,165,233,0.08);
-  --accent-glow: rgba(14,165,233,0.22);
-  --accent-mid:  rgba(14,165,233,0.38);
+  --accent-glow: rgba(14,165,233,0.18);
+  --accent-mid:  rgba(14,165,233,0.32);
 
-  /* ── Backward-compat aliases ── */
+  /* ── Backward-compat aliases (kept as sky-blue to match existing usage) ── */
   --blue:       #0ea5e9;
   --blue-light: #38bdf8;
   --blue-dim:   rgba(14,165,233,0.10);
@@ -42,8 +42,8 @@
   --green:      #10b981;       /* Status / success indicators           */
 
   /* ── Surfaces & tokens ── */
-  --border:    rgba(14,165,233,0.12);
-  --card-bg:   rgba(8,21,37,0.96);
+  --border:    rgba(0,0,0,0.07);
+  --card-bg:   rgba(255,255,255,0.97);
   --radius:    10px;
   --radius-sm: 6px;
 }
@@ -80,9 +80,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   min-height: 100svh;
 }
 
-::selection { background: rgba(14,165,233,0.28); color: #f0f6ff; }
+::selection { background: rgba(14,165,233,0.20); color: #0f172a; }
 
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: rgba(14,165,233,0.35); border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(14,165,233,0.6); }
+::-webkit-scrollbar-thumb { background: rgba(14,165,233,0.30); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(14,165,233,0.55); }

@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform, MotionValue } from 'framer-motion'
 import { useDetachedProgress } from '../hooks/useDetachedProgress'
+import { Zap, Search, BarChart2, User, Link2, Check } from 'lucide-react'
 
 function WorkflowScreenshot() {
   return (
@@ -22,19 +23,19 @@ function WorkflowScreenshot() {
         </div>
         <div className="sc-canvas">
           <div className="sc-flow-row">
-            <div className="sc-node sc-n-blue"><span>⚡</span><span>Webhook</span></div>
+            <div className="sc-node sc-n-blue"><Zap size={12} /><span>Webhook</span></div>
             <div className="sc-edge"><div className="sc-edge-pulse" /></div>
-            <div className="sc-node sc-n-violet"><span>🔍</span><span>Validate</span></div>
+            <div className="sc-node sc-n-violet"><Search size={12} /><span>Validate</span></div>
             <div className="sc-edge"><div className="sc-edge-pulse" style={{ animationDelay: '0.4s' }} /></div>
-            <div className="sc-node sc-n-cyan"><span>📊</span><span>Enrich</span></div>
+            <div className="sc-node sc-n-cyan"><BarChart2 size={12} /><span>Enrich</span></div>
           </div>
           <div className="sc-vert" />
           <div className="sc-flow-row">
-            <div className="sc-node sc-n-green"><span>👤</span><span>Provision</span></div>
+            <div className="sc-node sc-n-green"><User size={12} /><span>Provision</span></div>
             <div className="sc-edge"><div className="sc-edge-pulse" style={{ animationDelay: '0.8s' }} /></div>
-            <div className="sc-node sc-n-violet"><span>🔗</span><span>Sync CRM</span></div>
+            <div className="sc-node sc-n-violet"><Link2 size={12} /><span>Sync CRM</span></div>
             <div className="sc-edge"><div className="sc-edge-pulse" style={{ animationDelay: '1.2s' }} /></div>
-            <div className="sc-node sc-n-green sc-n-done"><span>✓</span><span>Done</span></div>
+            <div className="sc-node sc-n-green sc-n-done"><Check size={12} /><span>Done</span></div>
           </div>
         </div>
         <div className="sc-bottom-stats">

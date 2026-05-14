@@ -1,19 +1,21 @@
 import { useEffect, useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Zap, Mail, Link2, RefreshCw, Shield, BarChart2, User, CreditCard, GitBranch, Package, Lock, FileText } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 
-const templates = [
-  { icon: '⚡', text: 'Workflow "Customer Onboarding" completed in 1.1ms',   time: '0ms ago',   tag: 'Success',  color: '#34d399' },
-  { icon: '📧', text: '2,847 emails dispatched via Email Campaign workflow',  time: '1ms ago',   tag: 'Batch',    color: '#60a5fa' },
-  { icon: '🔗', text: 'Webhook received: GitHub PR #4821 merged → deploy',   time: '0ms ago',   tag: 'Trigger',  color: '#a78bfa' },
-  { icon: '🔄', text: 'Salesforce sync completed: 1,204 contact records',    time: '2ms ago',   tag: 'Sync',     color: '#fb923c' },
-  { icon: '🛡️', text: 'SOC alert triaged and escalated to L2 response team', time: '0ms ago',   tag: 'Security', color: '#06b6d4' },
-  { icon: '📊', text: 'Analytics pipeline processed 50,000 events',          time: '1ms ago',   tag: 'Pipeline', color: '#60a5fa' },
-  { icon: '👤', text: 'New user provisioned across 8 downstream systems',    time: '0ms ago',   tag: 'HR',       color: '#f472b6' },
-  { icon: '💳', text: 'Payment webhook → invoice generated + fulfillment',   time: '3ms ago',   tag: 'Finance',  color: '#34d399' },
-  { icon: '🚀', text: 'Deploy triggered: prod-v2.8.1 rolled to 3 services',  time: '0ms ago',   tag: 'DevOps',   color: '#a78bfa' },
-  { icon: '📦', text: 'Inventory sync: 847 SKUs updated across 4 warehouses', time: '1ms ago',  tag: 'Ops',      color: '#fb923c' },
-  { icon: '🔐', text: 'Access review completed: 14 permissions auto-revoked', time: '0ms ago',  tag: 'Compliance', color: '#06b6d4' },
-  { icon: '📋', text: 'Contract signed — CRM + billing systems updated',     time: '2ms ago',   tag: 'Sales',    color: '#34d399' },
+const templates: { Icon: LucideIcon; text: string; time: string; tag: string; color: string }[] = [
+  { Icon: Zap,       text: 'Workflow "Customer Onboarding" completed in 1.1ms',   time: '0ms ago',   tag: 'Success',    color: '#34d399' },
+  { Icon: Mail,      text: '2,847 emails dispatched via Email Campaign workflow',  time: '1ms ago',   tag: 'Batch',      color: '#60a5fa' },
+  { Icon: Link2,     text: 'Webhook received: GitHub PR #4821 merged → deploy',   time: '0ms ago',   tag: 'Trigger',    color: '#a78bfa' },
+  { Icon: RefreshCw, text: 'Salesforce sync completed: 1,204 contact records',    time: '2ms ago',   tag: 'Sync',       color: '#fb923c' },
+  { Icon: Shield,    text: 'SOC alert triaged and escalated to L2 response team', time: '0ms ago',   tag: 'Security',   color: '#06b6d4' },
+  { Icon: BarChart2, text: 'Analytics pipeline processed 50,000 events',          time: '1ms ago',   tag: 'Pipeline',   color: '#60a5fa' },
+  { Icon: User,      text: 'New user provisioned across 8 downstream systems',    time: '0ms ago',   tag: 'HR',         color: '#f472b6' },
+  { Icon: CreditCard,text: 'Payment webhook → invoice generated + fulfillment',   time: '3ms ago',   tag: 'Finance',    color: '#34d399' },
+  { Icon: GitBranch, text: 'Deploy triggered: prod-v2.8.1 rolled to 3 services',  time: '0ms ago',   tag: 'DevOps',     color: '#a78bfa' },
+  { Icon: Package,   text: 'Inventory sync: 847 SKUs updated across 4 warehouses',time: '1ms ago',   tag: 'Ops',        color: '#fb923c' },
+  { Icon: Lock,      text: 'Access review completed: 14 permissions auto-revoked',time: '0ms ago',   tag: 'Compliance', color: '#06b6d4' },
+  { Icon: FileText,  text: 'Contract signed — CRM + billing systems updated',     time: '2ms ago',   tag: 'Sales',      color: '#34d399' },
 ]
 
 const SYSTEM_STATS = [
@@ -145,7 +147,7 @@ export default function LiveFeed() {
                     transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
                     layout
                   >
-                    <span className="feed-icon">{e.icon}</span>
+                    <span className="feed-icon"><e.Icon size={13} /></span>
                     <span className="feed-text">{e.text}</span>
                     <span className="feed-tag" style={{ color: e.color, background: e.color + '18', borderColor: e.color + '33' }}>
                       {e.tag}

@@ -1,22 +1,24 @@
 import { useRef, useEffect, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
+import { Zap, Globe, Database, FileUp, Clock, Radio, Mail, Link2, GitBranch, BarChart2, Shield, Bot } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 
-const SOURCES = [
-  { icon: '⚡', label: 'Webhooks',       color: '#3b82f6' },
-  { icon: '🔌', label: 'REST / GraphQL', color: '#8b5cf6' },
-  { icon: '🗄️', label: 'Databases',      color: '#0ea5e9' },
-  { icon: '📁', label: 'File Uploads',   color: '#10b981' },
-  { icon: '⏰', label: 'Scheduled Jobs', color: '#f59e0b' },
-  { icon: '📡', label: 'IoT & Events',   color: '#ef4444' },
+const SOURCES: { Icon: LucideIcon; label: string; color: string }[] = [
+  { Icon: Zap,       label: 'Webhooks',       color: '#3b82f6' },
+  { Icon: Globe,     label: 'REST / GraphQL', color: '#8b5cf6' },
+  { Icon: Database,  label: 'Databases',      color: '#0ea5e9' },
+  { Icon: FileUp,    label: 'File Uploads',   color: '#10b981' },
+  { Icon: Clock,     label: 'Scheduled Jobs', color: '#f59e0b' },
+  { Icon: Radio,     label: 'IoT & Events',   color: '#ef4444' },
 ]
 
-const OUTPUTS = [
-  { icon: '📧', label: 'Notifications',  color: '#3b82f6' },
-  { icon: '🔗', label: 'CRM & Sales',    color: '#8b5cf6' },
-  { icon: '🚀', label: 'CI/CD Deploys',  color: '#0ea5e9' },
-  { icon: '📊', label: 'Reports & BI',   color: '#10b981' },
-  { icon: '🛡️', label: 'Security SOC',  color: '#f59e0b' },
-  { icon: '🤖', label: 'AI Responses',   color: '#ef4444' },
+const OUTPUTS: { Icon: LucideIcon; label: string; color: string }[] = [
+  { Icon: Mail,       label: 'Notifications', color: '#3b82f6' },
+  { Icon: Link2,      label: 'CRM & Sales',   color: '#8b5cf6' },
+  { Icon: GitBranch,  label: 'CI/CD Deploys', color: '#0ea5e9' },
+  { Icon: BarChart2,  label: 'Reports & BI',  color: '#10b981' },
+  { Icon: Shield,     label: 'Security SOC',  color: '#f59e0b' },
+  { Icon: Bot,        label: 'AI Responses',  color: '#ef4444' },
 ]
 
 const ENGINE_LAYERS = [
@@ -96,7 +98,7 @@ export default function PlatformArchitecture() {
                 transition={{ duration: 0.5, delay: 0.4 + i * 0.07 }}
                 style={{ borderColor: s.color + '44', '--node-color': s.color } as React.CSSProperties}
               >
-                <span className="arch-node-icon">{s.icon}</span>
+                <span className="arch-node-icon"><s.Icon size={14} /></span>
                 <span className="arch-node-label">{s.label}</span>
                 <span className="arch-node-dot" style={{ background: s.color }} />
               </motion.div>
@@ -124,7 +126,7 @@ export default function PlatformArchitecture() {
             <div className="arch-engine-ring arch-ring-2" />
             <div className="arch-engine-ring arch-ring-3" />
             <div className="arch-engine-core">
-              <div className="arch-engine-logo">⬡</div>
+              <div className="arch-engine-logo"><Zap size={22} /></div>
               <div className="arch-engine-name">Aptiveon</div>
               <div className="arch-engine-name">Engine</div>
             </div>
@@ -184,7 +186,7 @@ export default function PlatformArchitecture() {
               >
                 <span className="arch-node-dot" style={{ background: o.color }} />
                 <span className="arch-node-label">{o.label}</span>
-                <span className="arch-node-icon">{o.icon}</span>
+                <span className="arch-node-icon"><o.Icon size={14} /></span>
               </motion.div>
             ))}
           </div>
