@@ -236,7 +236,7 @@ export default function Hero() {
       }
 
       /* === Draw faint hex grid skeleton === */
-      ctx.strokeStyle = 'rgba(29,78,216,0.048)'
+      ctx.strokeStyle = 'rgba(14,165,233,0.065)'
       ctx.lineWidth = 0.6
       for (const cell of cells) {
         hexPath(cell.cx, cell.cy, R * 0.94)
@@ -267,11 +267,11 @@ export default function Hero() {
       /* === Scan line glow === */
       if (scanning) {
         const sg = ctx.createLinearGradient(scanX - 70, 0, scanX + 70, 0)
-        sg.addColorStop(0,   'rgba(29,78,216,0)')
-        sg.addColorStop(0.4, 'rgba(29,78,216,0.09)')
-        sg.addColorStop(0.5, 'rgba(99,140,255,0.18)')
-        sg.addColorStop(0.6, 'rgba(29,78,216,0.09)')
-        sg.addColorStop(1,   'rgba(29,78,216,0)')
+        sg.addColorStop(0,   'rgba(14,165,233,0)')
+        sg.addColorStop(0.4, 'rgba(14,165,233,0.10)')
+        sg.addColorStop(0.5, 'rgba(56,189,248,0.22)')
+        sg.addColorStop(0.6, 'rgba(14,165,233,0.10)')
+        sg.addColorStop(1,   'rgba(14,165,233,0)')
         ctx.fillStyle = sg
         ctx.fillRect(scanX - 70, 0, 140, h)
 
@@ -279,7 +279,7 @@ export default function Hero() {
         ctx.beginPath()
         ctx.moveTo(scanX, 0)
         ctx.lineTo(scanX, h)
-        ctx.strokeStyle = 'rgba(99,140,255,0.30)'
+        ctx.strokeStyle = 'rgba(56,189,248,0.45)'
         ctx.lineWidth = 1
         ctx.stroke()
       }

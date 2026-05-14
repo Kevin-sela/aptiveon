@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -7,40 +7,45 @@
 }
 
 :root {
-  /* ── Backgrounds — crisp, airy light ── */
-  --bg:      #f7f9fc;          /* Crisp off-white page base             */
-  --bg-2:    #ffffff;          /* Pure white alt sections               */
-  --bg-3:    #fef3f7;          /* Soft blush tint                       */
+  /* ── 3 Core Colors ──────────────────────────────── */
+  --bg:     #030b14;           /* Space black                           */
+  --accent: #0ea5e9;           /* Sky blue — the one brand colour       */
+  --fg:     #f0f6ff;           /* Near-white                            */
 
-  /* ── Vibrant Brand Palette ── */
-  --coral:      #ff2d55;       /* Electric Coral — primary CTA          */
-  --coral-deep: #c0143c;       /* Deep Crimson — hover depth            */
-  --violet:     #c084fc;       /* Soft Lilac Violet — secondary         */
-  --indigo:     #818cf8;       /* Bright Periwinkle Indigo              */
+  /* ── Surfaces (tints of --bg + --accent) ── */
+  --bg-2:   #081525;           /* Card / section surface                */
+  --bg-3:   #0d1e38;           /* Elevated surface                      */
 
-  /* ── Legacy pink aliases ── */
-  --pink:       #ff2d55;
-  --pink-deep:  #c0143c;
+  /* ── Text hierarchy (tints of --fg) ── */
+  --text:   #f0f6ff;
+  --text-2: rgba(240,246,255,0.62);
+  --text-3: rgba(240,246,255,0.35);
 
-  /* ── Electric Blue / Teal ── */
-  --blue:       #0ea5e9;       /* Bright Sky Blue                       */
-  --blue-light: #38bdf8;       /* Light Sky Blue                        */
-  --blue-dim:   rgba(14,165,233,0.12);
-  --cyan:       #00d4aa;       /* Vibrant Teal-Mint                     */
-  --cyan-light: #40e0c8;       /* Mint Foam                             */
-  --deep-blue:  #818cf8;       /* Bright Periwinkle deep                */
-  --green:      #00c853;       /* Vivid Emerald                         */
+  /* ── Accent tints ── */
+  --accent-dim:  rgba(14,165,233,0.08);
+  --accent-glow: rgba(14,165,233,0.22);
+  --accent-mid:  rgba(14,165,233,0.38);
 
-  /* ── Text — deep night tones, not navy ── */
-  --text:   #1a1a2e;           /* Deep Night — primary text             */
-  --text-2: #4a4a6a;           /* Slate Violet — secondary              */
-  --text-3: #8888aa;           /* Muted Lavender — muted                */
+  /* ── Backward-compat aliases ── */
+  --blue:       #0ea5e9;
+  --blue-light: #38bdf8;
+  --blue-dim:   rgba(14,165,233,0.10);
+  --indigo:     #0ea5e9;
+  --coral:      #0ea5e9;
+  --coral-deep: #0284c7;
+  --pink:       #0ea5e9;
+  --pink-deep:  #0284c7;
+  --violet:     #7dd3fc;
+  --cyan:       #38bdf8;
+  --cyan-light: #7dd3fc;
+  --deep-blue:  #0ea5e9;
+  --green:      #10b981;       /* Status / success indicators           */
 
-  /* ── Surface ── */
-  --border:   rgba(26,26,46,0.10);
-  --card-bg:  rgba(255,255,255,0.96);
-  --radius:    16px;
-  --radius-sm: 10px;
+  /* ── Surfaces & tokens ── */
+  --border:    rgba(14,165,233,0.12);
+  --card-bg:   rgba(8,21,37,0.96);
+  --radius:    10px;
+  --radius-sm: 6px;
 }
 
 html {
@@ -49,12 +54,17 @@ html {
 }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
   overflow-x: hidden;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Body-weight paragraphs use Inter for readability at small sizes */
+p, .section-sub, .hero-desc, .card-body, .feat-desc {
+  font-family: 'Inter', system-ui, sans-serif;
 }
 
 img, svg, canvas { display: block; max-width: 100%; }
@@ -70,8 +80,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   min-height: 100svh;
 }
 
-::selection { background: rgba(255,45,85,0.18); }
+::selection { background: rgba(14,165,233,0.28); color: #f0f6ff; }
 
-::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--indigo); border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: rgba(14,165,233,0.35); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(14,165,233,0.6); }
