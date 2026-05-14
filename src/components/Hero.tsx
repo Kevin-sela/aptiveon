@@ -153,8 +153,33 @@ export default function Hero() {
       ctx.closePath()
     }
 
-    let raf: number
+    let raf = 0
+    let animating = false
+
+    const startLoop = () => {
+      if (animating) return
+      animating = true
+      raf = requestAnimationFrame(draw)
+    }
+
+    const stopLoop = () => {
+      animating = false
+      cancelAnimationFrame(raf)
+    }
+
+    const onVisibility = () => {
+      if (!document.hidden) { stopLoop(); startLoop() }
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+
+    const observer = new IntersectionObserver(
+      ([entry]) => { entry.isIntersecting ? startLoop() : stopLoop() },
+      { threshold: 0 }
+    )
+    observer.observe(canvas)
+
     const draw = () => {
+      if (!animating) return
       const t = Date.now()
       ctx.clearRect(0, 0, w, h)
 
@@ -264,8 +289,10 @@ export default function Hero() {
         if (hop.progress >= 1) {
           hop.fromX = hop.toX
           hop.fromY = hop.toY
+          // Guard against stale index after a resize/rebuild
+          if (hop.cellIdx >= cells.length) hop.cellIdx = 0
           const cell = cells[hop.cellIdx]
-          if (cell.neighbors.length > 0) {
+          if (cell && cell.neighbors.length > 0) {
             const nextIdx = cell.neighbors[Math.floor(Math.random() * cell.neighbors.length)]
             hop.cellIdx = nextIdx
             hop.toX = cells[nextIdx].cx
@@ -315,8 +342,13 @@ export default function Hero() {
       raf = requestAnimationFrame(draw)
     }
 
-    draw()
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', onResize) }
+    startLoop()
+    return () => {
+      stopLoop()
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('resize', onResize)
+    }
   }, [])
 
   /* ── Live data intervals ────────────────────────── */
