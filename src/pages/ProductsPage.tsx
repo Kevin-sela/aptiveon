@@ -6,7 +6,7 @@ import CTA from '../components/CTA'
 
 export default function ProductsPage() {
   return (
-    <main style={{ paddingTop: 80 }}>
+    <main style={{ paddingTop: 100 }}>
       <section className="section" style={{ paddingBottom: 0 }}>
         <div className="container">
           <motion.div

@@ -21,7 +21,7 @@ const steps = [
     title: 'Automate',
     desc: 'Deploy your workflows and let the AI handle the heavy lifting across your entire operation.',
     photo: 'https://images.unsplash.com/photo-1593508512255-86ab42a8e620?w=640&q=85&auto=format&fit=crop',
-    accent: '#0ea5e9',
+    accent: '#1A9BE0',
   },
   {
     number: '04',

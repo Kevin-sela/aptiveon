@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,800&family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -7,39 +7,39 @@
 }
 
 :root {
-  /* ── 3 Core Colors ──────────────────────────────── */
-  --bg:     #f7f9fc;           /* Off-white light surface               */
-  --accent: #0ea5e9;           /* Sky blue — the one brand colour       */
-  --fg:     #0f172a;           /* Near-black                            */
+  /* ── Core palette ─────────────────────────────── */
+  --bg:     #F4F6F8;           /* Soft light-gray background            */
+  --accent: #1A9BE0;           /* Vivid sky-blue brand colour           */
+  --fg:     #1A1A2E;           /* Deep navy — headlines & UI text       */
 
   /* ── Surfaces ── */
-  --bg-2:   #ffffff;           /* Card / section surface                */
-  --bg-3:   #eef2f7;           /* Elevated surface                      */
+  --bg-2:   #ffffff;
+  --bg-3:   #E8EDF2;
 
   /* ── Text hierarchy ── */
-  --text:   #0f172a;
-  --text-2: rgba(15,23,42,0.60);
-  --text-3: rgba(15,23,42,0.38);
+  --text:   #1A1A2E;
+  --text-2: #4B5563;
+  --text-3: rgba(75,85,99,0.55);
 
   /* ── Accent tints ── */
-  --accent-dim:  rgba(14,165,233,0.08);
-  --accent-glow: rgba(14,165,233,0.18);
-  --accent-mid:  rgba(14,165,233,0.32);
+  --accent-dim:  rgba(26,155,224,0.08);
+  --accent-glow: rgba(26,155,224,0.18);
+  --accent-mid:  rgba(26,155,224,0.32);
 
-  /* ── Backward-compat aliases (kept as sky-blue to match existing usage) ── */
-  --blue:       #0ea5e9;
-  --blue-light: #38bdf8;
-  --blue-dim:   rgba(14,165,233,0.10);
-  --indigo:     #0ea5e9;
-  --coral:      #0ea5e9;
-  --coral-deep: #0284c7;
-  --pink:       #0ea5e9;
-  --pink-deep:  #0284c7;
+  /* ── Backward-compat aliases ── */
+  --blue:       #1A9BE0;
+  --blue-light: #5CB8F0;
+  --blue-dim:   rgba(26,155,224,0.10);
+  --indigo:     #1A9BE0;
+  --coral:      #1A9BE0;
+  --coral-deep: #1280C0;
+  --pink:       #1A9BE0;
+  --pink-deep:  #1280C0;
   --violet:     #1e40af;
-  --cyan:       #38bdf8;
-  --cyan-light: #7dd3fc;
-  --deep-blue:  #0ea5e9;
-  --green:      #10b981;       /* Status / success indicators           */
+  --cyan:       #5CB8F0;
+  --cyan-light: #B8D4F0;
+  --deep-blue:  #1A9BE0;
+  --green:      #10b981;
 
   /* ── Surfaces & tokens ── */
   --border:    rgba(0,0,0,0.07);
@@ -54,7 +54,7 @@ html {
 }
 
 body {
-  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
   overflow-x: hidden;
@@ -62,7 +62,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Body-weight paragraphs use Inter for readability at small sizes */
+/* Body copy uses Inter for top readability at small sizes */
 p, .section-sub, .hero-desc, .card-body, .feat-desc {
   font-family: 'Inter', system-ui, sans-serif;
 }
@@ -80,9 +80,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   min-height: 100svh;
 }
 
-::selection { background: rgba(14,165,233,0.20); color: #0f172a; }
+::selection { background: rgba(26,155,224,0.20); color: #1A1A2E; }
 
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: rgba(14,165,233,0.30); border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(14,165,233,0.55); }
+::-webkit-scrollbar-thumb { background: rgba(26,155,224,0.30); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(26,155,224,0.55); }

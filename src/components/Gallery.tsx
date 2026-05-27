@@ -6,7 +6,7 @@ import type { LucideIcon } from 'lucide-react'
 const SOURCES: { Icon: LucideIcon; label: string; color: string }[] = [
   { Icon: Zap,       label: 'Webhooks',       color: '#3b82f6' },
   { Icon: Globe,     label: 'REST / GraphQL', color: '#2563eb' },
-  { Icon: Database,  label: 'Databases',      color: '#0ea5e9' },
+  { Icon: Database,  label: 'Databases',      color: '#1A9BE0' },
   { Icon: FileUp,    label: 'File Uploads',   color: '#10b981' },
   { Icon: Clock,     label: 'Scheduled Jobs', color: '#f59e0b' },
   { Icon: Radio,     label: 'IoT & Events',   color: '#ef4444' },
@@ -15,23 +15,25 @@ const SOURCES: { Icon: LucideIcon; label: string; color: string }[] = [
 const OUTPUTS: { Icon: LucideIcon; label: string; color: string }[] = [
   { Icon: Mail,       label: 'Notifications', color: '#3b82f6' },
   { Icon: Link2,      label: 'CRM & Sales',   color: '#2563eb' },
-  { Icon: GitBranch,  label: 'CI/CD Deploys', color: '#0ea5e9' },
+  { Icon: GitBranch,  label: 'CI/CD Deploys', color: '#1A9BE0' },
   { Icon: BarChart2,  label: 'Reports & BI',  color: '#10b981' },
   { Icon: Shield,     label: 'Security SOC',  color: '#f59e0b' },
   { Icon: Bot,        label: 'AI Responses',  color: '#ef4444' },
 ]
 
 const ENGINE_LAYERS = [
-  { label: 'Event Router',   accent: '#3b82f6' },
-  { label: 'AI / ML Core',   accent: '#2563eb' },
-  { label: 'Rules Engine',   accent: '#0ea5e9' },
-  { label: 'Transform Layer',accent: '#10b981' },
-  { label: 'Queue & Retry',  accent: '#f59e0b' },
+  { label: 'Event Router',    accent: '#3b82f6' },
+  { label: 'AI / ML Core',    accent: '#2563eb' },
+  { label: 'Rules Engine',    accent: '#1A9BE0' },
+  { label: 'Transform Layer', accent: '#10b981' },
+  { label: 'Queue & Retry',   accent: '#f59e0b' },
 ]
 
 interface PacketState { id: number; sourceIdx: number; phase: 'in' | 'out'; startMs: number; duration: number }
+interface ActivityEntry { id: number; source: string; output: string; color: string }
 
 let _pid = 0
+let _aid = 0
 
 export default function PlatformArchitecture() {
   const ref = useRef<HTMLDivElement>(null)
@@ -39,30 +41,39 @@ export default function PlatformArchitecture() {
   const [packets, setPackets] = useState<PacketState[]>([])
   const [activeLayer, setActiveLayer] = useState(0)
   const [processed, setProcessed] = useState(14829)
+  const [activityLog, setActivityLog] = useState<ActivityEntry[]>([])
+
+  const activeSources = new Set(packets.filter(pk => pk.phase === 'in').map(pk => pk.sourceIdx))
+  const activeOutputs = new Set(packets.filter(pk => pk.phase === 'out').map(pk => pk.sourceIdx % OUTPUTS.length))
 
   useEffect(() => {
     if (!inView) return
+
     const spawnInterval = setInterval(() => {
       const sourceIdx = Math.floor(Math.random() * SOURCES.length)
       const id = ++_pid
       const duration = 800 + Math.random() * 400
       setPackets(p => [...p.slice(-18), { id, sourceIdx, phase: 'in', startMs: Date.now(), duration }])
+
       setTimeout(() => {
+        const outputIdx = sourceIdx % OUTPUTS.length
         setPackets(p => p.map(pk => pk.id === id ? { ...pk, phase: 'out' } : pk))
+        setActivityLog(prev => [
+          { id: ++_aid, source: SOURCES[sourceIdx].label, output: OUTPUTS[outputIdx].label, color: SOURCES[sourceIdx].color },
+          ...prev,
+        ].slice(0, 3))
         setTimeout(() => setPackets(p => p.filter(pk => pk.id !== id)), duration + 100)
       }, duration)
     }, 320)
 
-    const layerInterval = setInterval(() => setActiveLayer(l => (l + 1) % ENGINE_LAYERS.length), 1200)
-    const countInterval = setInterval(() => setProcessed(n => n + Math.floor(Math.random() * 8 + 3)), 900)
+    const layerInterval  = setInterval(() => setActiveLayer(l => (l + 1) % ENGINE_LAYERS.length), 1200)
+    const countInterval  = setInterval(() => setProcessed(n => n + Math.floor(Math.random() * 8 + 3)), 900)
 
     return () => { clearInterval(spawnInterval); clearInterval(layerInterval); clearInterval(countInterval) }
   }, [inView])
 
   return (
     <section className="arch-section" ref={ref} id="platform">
-      <div className="arch-noise" />
-
       <div className="container">
         <motion.div
           className="arch-header"
@@ -96,11 +107,27 @@ export default function PlatformArchitecture() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.4 + i * 0.07 }}
-                style={{ borderColor: s.color + '44', '--node-color': s.color } as React.CSSProperties}
+                animate={activeSources.has(i) ? {
+                  borderColor: s.color,
+                  backgroundColor: s.color + '18',
+                  scale: 1.03,
+                  boxShadow: `0 0 14px ${s.color}35`,
+                } : {
+                  borderColor: '#e2e8f0',
+                  backgroundColor: '#f8fafc',
+                  scale: 1,
+                  boxShadow: '0 0 0px transparent',
+                }}
+                style={{ '--node-color': s.color } as React.CSSProperties}
               >
-                <span className="arch-node-icon"><s.Icon size={14} /></span>
+                <span className="arch-node-icon" style={{ color: s.color }}><s.Icon size={14} /></span>
                 <span className="arch-node-label">{s.label}</span>
-                <span className="arch-node-dot" style={{ background: s.color }} />
+                <motion.span
+                  className="arch-node-dot"
+                  style={{ background: s.color }}
+                  animate={activeSources.has(i) ? { scale: [1, 1.8, 1], opacity: [0.7, 1, 0.7] } : {}}
+                  transition={{ duration: 0.5, repeat: activeSources.has(i) ? Infinity : 0 }}
+                />
               </motion.div>
             ))}
           </div>
@@ -125,34 +152,71 @@ export default function PlatformArchitecture() {
             <div className="arch-engine-ring arch-ring-1" />
             <div className="arch-engine-ring arch-ring-2" />
             <div className="arch-engine-ring arch-ring-3" />
+
             <div className="arch-engine-core">
-              <div className="arch-engine-logo"><Zap size={22} /></div>
+              <motion.div
+                className="arch-engine-logo"
+                animate={{ rotate: [0, 8, -8, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <Zap size={22} />
+              </motion.div>
               <div className="arch-engine-name">Aptiveon</div>
               <div className="arch-engine-name">Engine</div>
             </div>
+
             <div className="arch-engine-layers">
               {ENGINE_LAYERS.map((l, i) => (
                 <motion.div
                   key={l.label}
                   className="arch-layer-pill"
                   animate={{
-                    background: activeLayer === i ? l.accent + '28' : 'rgba(255,255,255,0.03)',
-                    borderColor: activeLayer === i ? l.accent + '88' : 'rgba(255,255,255,0.08)',
-                    color: activeLayer === i ? l.accent : 'rgba(255,255,255,0.35)',
-                    scale: activeLayer === i ? 1.04 : 1,
+                    background: activeLayer === i ? l.accent + '18' : 'transparent',
+                    borderColor: activeLayer === i ? l.accent + '70' : '#e2e8f0',
+                    color: activeLayer === i ? l.accent : '#94a3b8',
+                    scale: activeLayer === i ? 1.03 : 1,
                   }}
                   transition={{ duration: 0.3 }}
                 >
-                  {activeLayer === i && <span className="arch-layer-dot" style={{ background: l.accent }} />}
+                  {activeLayer === i && (
+                    <motion.span
+                      className="arch-layer-dot"
+                      style={{ background: l.accent }}
+                      animate={{ scale: [1, 1.5, 1] }}
+                      transition={{ duration: 0.6, repeat: Infinity }}
+                    />
+                  )}
                   {l.label}
                 </motion.div>
               ))}
             </div>
+
             <div className="arch-engine-counter">
-              <motion.span key={processed} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
+              <motion.span
+                key={processed}
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25 }}
+              >
                 {processed.toLocaleString()}
               </motion.span>
               <span> events processed</span>
+            </div>
+
+            {/* Live activity feed */}
+            <div className="arch-activity-feed">
+              {activityLog.map((entry) => (
+                <motion.div
+                  key={entry.id}
+                  className="arch-activity-line"
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2 }}
+                  style={{ color: entry.color }}
+                >
+                  ↳ {entry.source} → {entry.output}
+                </motion.div>
+              ))}
             </div>
           </div>
 
@@ -182,11 +246,27 @@ export default function PlatformArchitecture() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.4 + i * 0.07 }}
-                style={{ borderColor: o.color + '44', '--node-color': o.color } as React.CSSProperties}
+                animate={activeOutputs.has(i) ? {
+                  borderColor: o.color,
+                  backgroundColor: o.color + '18',
+                  scale: 1.03,
+                  boxShadow: `0 0 14px ${o.color}35`,
+                } : {
+                  borderColor: '#e2e8f0',
+                  backgroundColor: '#f8fafc',
+                  scale: 1,
+                  boxShadow: '0 0 0px transparent',
+                }}
+                style={{ '--node-color': o.color } as React.CSSProperties}
               >
-                <span className="arch-node-dot" style={{ background: o.color }} />
+                <motion.span
+                  className="arch-node-dot"
+                  style={{ background: o.color }}
+                  animate={activeOutputs.has(i) ? { scale: [1, 1.8, 1], opacity: [0.7, 1, 0.7] } : {}}
+                  transition={{ duration: 0.5, repeat: activeOutputs.has(i) ? Infinity : 0 }}
+                />
                 <span className="arch-node-label">{o.label}</span>
-                <span className="arch-node-icon"><o.Icon size={14} /></span>
+                <span className="arch-node-icon" style={{ color: o.color }}><o.Icon size={14} /></span>
               </motion.div>
             ))}
           </div>

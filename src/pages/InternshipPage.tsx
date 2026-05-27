@@ -43,7 +43,7 @@ const ELIGIBILITY = [
 
 export default function InternshipPage() {
   return (
-    <main style={{ paddingTop: 80 }}>
+    <main style={{ paddingTop: 100 }}>
 
       {/* ── Hero ─────────────────────────────────────── */}
       <section className="asp-hero">

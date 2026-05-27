@@ -1,36 +1,76 @@
-import { useEffect, useRef, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { motion } from 'framer-motion'
 import { ArrowRight, Play } from 'lucide-react'
+import { useContactModal } from './ContactModal'
 
-const BAR_COLORS = [
-  'linear-gradient(180deg, #93c5fd 0%, #3b82f6 100%)',
-  'linear-gradient(180deg, #60a5fa 0%, #1d4ed8 100%)',
-  'linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 100%)',
-  'linear-gradient(180deg, #34d399 0%, #059669 100%)',
-  'linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%)',
-  'linear-gradient(180deg, #93c5fd 0%, #60a5fa 100%)',
-  'linear-gradient(180deg, #38bdf8 0%, #0284c7 100%)',
-]
+/* ─────────────────────────────────────────────────────────────
+   Particle system — pure Canvas 2D
+   ───────────────────────────────────────────────────────────── */
 
-function randomBars() {
-  return Array.from({ length: 7 }, () => Math.floor(Math.random() * 55 + 25))
+interface Pt {
+  x:  number; y:  number   // current
+  hx: number; hy: number   // home (resting) position
+  vx: number; vy: number   // velocity
+  r:  number               // radius
+  op: number               // opacity
+  layer: 0 | 1 | 2         // depth (0=far, 2=near)
+  ph: number               // random phase for drift
+  rgb: readonly [number, number, number]
 }
 
-function WordAnim({ text, delay = 0, color, gradient }: {
-  text: string; delay?: number; color?: string; gradient?: string
+const LAYER_CFG = [
+  /* far  */ { count: 55, rMin: 1.0, rMax: 2.5, opMin: 0.12, opMax: 0.27, rgb: [184, 212, 240] as const },
+  /* mid  */ { count: 75, rMin: 2.5, rMax: 4.5, opMin: 0.22, opMax: 0.42, rgb: [ 92, 184, 240] as const },
+  /* near */ { count: 35, rMin: 4.5, rMax: 7.5, opMin: 0.30, opMax: 0.58, rgb: [ 26, 155, 224] as const },
+]
+
+/* Secondary hue for subtle per-particle color drift (Antigravity-style) */
+const LAYER_SHIFT: readonly [number, number, number][] = [
+  [160, 190, 255],   // far  → soft violet-blue
+  [ 80, 200, 255],   // mid  → bright cyan
+  [ 60, 100, 255],   // near → electric indigo-blue
+]
+
+const LINE_DIST  = 125   // max px for connection lines
+const REPEL_BASE = 105   // base repel radius
+const REVEAL_R   = 200   // full-brightness radius around mouse
+const FADE_R     = 380   // fade-to-zero radius around mouse
+
+function makePt(w: number, h: number, layer: 0 | 1 | 2): Pt {
+  const cfg = LAYER_CFG[layer]
+  const hx  = Math.random() * w
+  const hy  = Math.random() * h
+  return {
+    x: hx, y: hy, hx, hy, vx: 0, vy: 0,
+    r:   cfg.rMin + Math.random() * (cfg.rMax  - cfg.rMin),
+    op:  cfg.opMin + Math.random() * (cfg.opMax - cfg.opMin),
+    layer, ph: Math.random() * Math.PI * 2,
+    rgb: cfg.rgb,
+  }
+}
+
+function initParticles(w: number, h: number): Pt[] {
+  return LAYER_CFG.flatMap((cfg, i) =>
+    Array.from({ length: cfg.count }, () => makePt(w, h, i as 0 | 1 | 2))
+  )
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Word-by-word blur entrance
+   ───────────────────────────────────────────────────────────── */
+function WordAnim({ text, delay = 0, gradient }: {
+  text: string; delay?: number; gradient?: string
 }) {
   return (
     <>
-      {text.split(' ').map((word, i) => (
+      {text.split(' ').map((w, i) => (
         <motion.span
           key={i}
-          initial={{ opacity: 0, y: 36, filter: 'blur(8px)' }}
+          initial={{ opacity: 0, y: 32, filter: 'blur(8px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           transition={{ duration: 0.55, delay: delay + i * 0.07, ease: [0.16, 1, 0.3, 1] }}
           style={{
-            display: 'inline-block',
-            marginRight: '0.22em',
-            color,
+            display: 'inline-block', marginRight: '0.22em',
             ...(gradient ? {
               background: gradient,
               WebkitBackgroundClip: 'text',
@@ -39,215 +79,282 @@ function WordAnim({ text, delay = 0, color, gradient }: {
             } : {}),
           }}
         >
-          {word}
+          {w}
         </motion.span>
       ))}
     </>
   )
 }
 
-/* ── Antigravity 3-D Sphere Field ── */
-const SPHERE_PALETTES: [number, number, number][] = [
-  [14,  165, 233],  // sky blue
-  [56,  189, 248],  // light sky
-  [79,  70,  229],  // indigo
-  [6,   182, 212],  // cyan
-  [20,  184, 166],  // teal
-  [30,  64,  175],  // deep blue
-  [2,   132, 199],  // deep sky
-  [16,  185, 129],  // emerald
+/* ─────────────────────────────────────────────────────────────
+   Animated workflow card (right column visual)
+   ───────────────────────────────────────────────────────────── */
+const WF_STEPS = [
+  { emoji: '📥', label: 'Ingest',   event: '1,240 records ingested',    color: '#1A9BE0' },
+  { emoji: '🔍', label: 'Validate', event: 'Schema validated (0 errors)', color: '#8b5cf6' },
+  { emoji: '⚡', label: 'Process',  event: 'AI pipeline complete',       color: '#f59e0b' },
+  { emoji: '🚀', label: 'Deploy',   event: 'Deployed to production',     color: '#10b981' },
 ]
 
-type DepthLayer = 0 | 1 | 2   // 0 = far, 1 = mid, 2 = near
+const STEP_DURATION_MS = 2600
 
-interface Sphere {
-  x: number; y: number
-  vx: number; vy: number
-  radius: number
-  rgb: [number, number, number]
-  opacity: number
-  layer: DepthLayer
-}
+function HeroWorkflow() {
+  const [step, setStep] = useState(0)
+  const [log, setLog] = useState<string[]>([])
 
-const LAYER_CFG = [
-  /* far  */ { count: 18, sizeMin: 5,  sizeMax: 12, speedMin: 0.18, speedMax: 0.40, opMin: 0.07, opMax: 0.14 },
-  /* mid  */ { count: 22, sizeMin: 12, sizeMax: 24, speedMin: 0.38, speedMax: 0.72, opMin: 0.13, opMax: 0.21 },
-  /* near */ { count: 10, sizeMin: 24, sizeMax: 44, speedMin: 0.65, speedMax: 1.20, opMin: 0.18, opMax: 0.28 },
-]
+  useEffect(() => {
+    const id = setInterval(() => {
+      setStep(s => {
+        setLog(prev => [`✓ ${WF_STEPS[s].event}`, ...prev].slice(0, 3))
+        return (s + 1) % WF_STEPS.length
+      })
+    }, STEP_DURATION_MS)
+    return () => clearInterval(id)
+  }, [])
 
-function makeSphere(w: number, h: number, layer: DepthLayer, fromBottom = false): Sphere {
-  const cfg = LAYER_CFG[layer]
-  return {
-    x: Math.random() * w,
-    y: fromBottom ? h + cfg.sizeMax + Math.random() * 80 : Math.random() * h,
-    vx: (Math.random() - 0.5) * 0.5,
-    vy: -(cfg.speedMin + Math.random() * (cfg.speedMax - cfg.speedMin)),
-    radius: cfg.sizeMin + Math.random() * (cfg.sizeMax - cfg.sizeMin),
-    rgb: SPHERE_PALETTES[Math.floor(Math.random() * SPHERE_PALETTES.length)],
-    opacity: cfg.opMin + Math.random() * (cfg.opMax - cfg.opMin),
-    layer,
-  }
-}
+  const current = WF_STEPS[step]
 
-function drawSphere(ctx: CanvasRenderingContext2D, s: Sphere) {
-  const { x, y, radius: r, rgb: [rv, gv, bv], opacity } = s
+  return (
+    <motion.div
+      className="hero-stat-card"
+      initial={{ opacity: 0, x: 48, y: 16 }}
+      animate={{ opacity: 1, x: 0, y: 0 }}
+      transition={{ duration: 0.9, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+    >
+      <div className="hsc-bar" />
 
-  /* Shadow */
-  ctx.shadowColor = `rgba(${rv},${gv},${bv},0.18)`
-  ctx.shadowBlur = r * 0.9
-  ctx.shadowOffsetX = r * 0.05
-  ctx.shadowOffsetY = r * 0.12
+      {/* Header */}
+      <div className="hsc-header">
+        <span className="hsc-label">Workflow Engine</span>
+        <span className="hsc-live"><span className="hsc-dot" />Running</span>
+      </div>
 
-  /* Main sphere – radial gradient for 3-D depth */
-  const body = ctx.createRadialGradient(
-    x - r * 0.32, y - r * 0.32, r * 0.06,
-    x, y, r
+      {/* Step nodes */}
+      <div className="hwf-steps">
+        {WF_STEPS.map((s, i) => (
+          <div key={i} className="hwf-step-wrap">
+            <div className={`hwf-node ${i === step ? 'hwf-active' : ''} ${i < step ? 'hwf-done' : ''}`}
+              style={{ '--hwf-color': s.color } as CSSProperties}>
+              <span className="hwf-emoji">{s.emoji}</span>
+              <span className="hwf-node-label">{s.label}</span>
+              {i === step && <span className="hwf-ring" />}
+            </div>
+            {i < WF_STEPS.length - 1 && (
+              <div className={`hwf-edge ${i < step ? 'hwf-edge-done' : ''}`} />
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Progress bar — key forces CSS animation restart each step */}
+      <div className="hwf-progress-wrap">
+        <div className="hwf-progress-label" style={{ color: current.color }}>
+          {current.emoji} {current.event}
+        </div>
+        <div className="hwf-progress-track">
+          <div
+            key={step}
+            className="hwf-progress-fill"
+            style={{ '--hwf-bar-color': current.color, '--hwf-duration': `${STEP_DURATION_MS}ms` } as CSSProperties}
+          />
+        </div>
+      </div>
+
+      {/* Event log */}
+      <div className="hwf-log">
+        {log.map((line, i) => (
+          <motion.div
+            key={`${line}-${i}`}
+            className="hwf-log-line"
+            initial={{ opacity: 0, x: -6 }}
+            animate={{ opacity: 1 - i * 0.3, x: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            {line}
+          </motion.div>
+        ))}
+      </div>
+    </motion.div>
   )
-  body.addColorStop(0,   `rgba(${rv},${gv},${bv},${opacity})`)
-  body.addColorStop(0.55, `rgba(${rv},${gv},${bv},${opacity * 0.75})`)
-  body.addColorStop(1,   `rgba(${rv},${gv},${bv},${opacity * 0.12})`)
-
-  ctx.beginPath()
-  ctx.arc(x, y, r, 0, Math.PI * 2)
-  ctx.fillStyle = body
-  ctx.fill()
-
-  /* Specular highlight */
-  ctx.shadowBlur = 0
-  const spec = ctx.createRadialGradient(
-    x - r * 0.38, y - r * 0.38, 0,
-    x - r * 0.28, y - r * 0.28, r * 0.48
-  )
-  spec.addColorStop(0, `rgba(255,255,255,${0.55 - opacity * 0.5})`)
-  spec.addColorStop(1, 'rgba(255,255,255,0)')
-
-  ctx.beginPath()
-  ctx.arc(x, y, r, 0, Math.PI * 2)
-  ctx.fillStyle = spec
-  ctx.fill()
-
-  ctx.shadowBlur = 0
-  ctx.shadowOffsetX = 0
-  ctx.shadowOffsetY = 0
 }
 
+/* ─────────────────────────────────────────────────────────────
+   Hero
+   ───────────────────────────────────────────────────────────── */
 export default function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const mouseRef = useRef({ x: -999, y: -999 })
-  const [chartBars, setChartBars] = useState([35, 55, 42, 70, 60, 85, 65])
-  const [execCount, setExecCount] = useState(87041)
+  const mouseRef  = useRef({ x: -999, y: -999 })
+  const { setOpen } = useContactModal()
 
-  /* ── Canvas loop ── */
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
-    const ctx = canvas.getContext('2d')!
-    let w = (canvas.width = window.innerWidth)
-    let h = (canvas.height = window.innerHeight)
 
-    /* Build sphere pool across all depth layers */
-    const spheres: Sphere[] = LAYER_CFG.flatMap((_, i) =>
-      Array.from({ length: LAYER_CFG[i].count }, () => makeSphere(w, h, i as DepthLayer))
-    )
+    const ctx     = canvas.getContext('2d')!
+    const section = canvas.parentElement as HTMLElement
+    let w = canvas.width  = section?.offsetWidth  || window.innerWidth
+    let h = canvas.height = section?.offsetHeight || window.innerHeight
 
+    let pts    = initParticles(w, h)
+    let alive  = true
+    let raf    = 0
+    let time   = 0
+
+    /* Resize */
     const onResize = () => {
-      w = canvas.width = window.innerWidth
-      h = canvas.height = window.innerHeight
+      w = canvas.width  = section?.offsetWidth  || window.innerWidth
+      h = canvas.height = section?.offsetHeight || window.innerHeight
+      pts = initParticles(w, h)
     }
     window.addEventListener('resize', onResize)
 
-    const onMouseMove = (e: MouseEvent) => { mouseRef.current = { x: e.clientX, y: e.clientY } }
-    const onMouseLeave = () => { mouseRef.current = { x: -999, y: -999 } }
-    window.addEventListener('mousemove', onMouseMove)
-    window.addEventListener('mouseleave', onMouseLeave)
+    /* Mouse */
+    const onMove = (e: MouseEvent) => {
+      const rect = canvas.getBoundingClientRect()
+      mouseRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top }
+    }
+    const onLeave = () => { mouseRef.current = { x: -999, y: -999 } }
+    canvas.parentElement?.addEventListener('mousemove', onMove)
+    canvas.parentElement?.addEventListener('mouseleave', onLeave)
 
-    let raf = 0
-    let animating = false
-    const startLoop = () => { if (!animating) { animating = true; raf = requestAnimationFrame(draw) } }
-    const stopLoop = () => { animating = false; cancelAnimationFrame(raf) }
+    /* Visibility — pause off-screen */
+    let paused = false
+    const visObs = new IntersectionObserver(([e]) => { paused = !e.isIntersecting })
+    visObs.observe(canvas)
 
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) { stopLoop(); startLoop() } })
-    const observer = new IntersectionObserver(([e]) => e.isIntersecting ? startLoop() : stopLoop(), { threshold: 0 })
-    observer.observe(canvas)
+    /* ── Main loop ─────────────────────────────────────────── */
+    const tick = () => {
+      if (!alive) return
+      raf = requestAnimationFrame(tick)
+      if (paused) return
 
-    const draw = () => {
-      if (!animating) return
+      time++
       ctx.clearRect(0, 0, w, h)
 
       const mx = mouseRef.current.x
       const my = mouseRef.current.y
 
-      /* Draw far → near so near spheres render on top */
-      for (let layer = 0 as DepthLayer; layer <= 2; layer++) {
-        for (const s of spheres) {
-          if (s.layer !== layer) continue
-
-          /* Mouse repulsion — strength scales with depth layer */
-          if (mx > 0) {
-            const dx = s.x - mx
-            const dy = s.y - my
-            const dist = Math.sqrt(dx * dx + dy * dy)
-            const influenceR = 120 + s.layer * 40
-            if (dist < influenceR && dist > 0) {
-              const strength = 0.02 + s.layer * 0.025
-              const f = ((influenceR - dist) / influenceR) * strength
-              s.vx += (dx / dist) * f * 1.6
-              s.vy += (dy / dist) * f * 1.6
-            }
-          }
-
-          /* Damping + restore upward float */
-          s.vx *= 0.974
-          if (s.vy > -LAYER_CFG[s.layer].speedMin * 0.5) s.vy -= 0.014
-          s.vy *= 0.997
-
-          s.x += s.vx
-          s.y += s.vy
-
-          /* Horizontal wrap */
-          const pad = s.radius * 2
-          if (s.x < -pad) s.x = w + s.radius
-          if (s.x > w + pad) s.x = -s.radius
-
-          /* Respawn at bottom when exiting top */
-          if (s.y < -s.radius * 4) {
-            Object.assign(s, makeSphere(w, h, s.layer, true))
-          }
-
-          drawSphere(ctx, s)
+      /* ── Physics update ──────────────────────────────────── */
+      for (const p of pts) {
+        /* Mouse repulsion */
+        const dx  = p.x - mx
+        const dy  = p.y - my
+        const d   = Math.sqrt(dx * dx + dy * dy)
+        const R   = REPEL_BASE + p.layer * 32
+        if (d < R && d > 0) {
+          const f = ((R - d) / R) * 2.8
+          p.vx += (dx / d) * f
+          p.vy += (dy / d) * f
         }
+
+        /* Spring toward home */
+        p.vx += (p.hx - p.x) * 0.009
+        p.vy += (p.hy - p.y) * 0.009
+
+        /* Organic drift via sine/cosine field */
+        const t  = time * 0.00038
+        const lm = (p.layer + 1) * 0.035
+        p.vx += Math.sin(t + p.ph)         * lm
+        p.vy += Math.cos(t + p.ph * 1.37)  * lm
+
+        /* Damping */
+        p.vx *= 0.925
+        p.vy *= 0.925
+
+        p.x += p.vx
+        p.y += p.vy
       }
 
-      raf = requestAnimationFrame(draw)
+      const offscreen = mx < 0
+
+      /* helper: opacity multiplier based on distance from mouse */
+      const mAlpha = (dx: number, dy: number): number => {
+        if (offscreen) return 0.10
+        const dist = Math.sqrt(dx * dx + dy * dy)
+        if (dist <= REVEAL_R) return 1
+        if (dist >= FADE_R)   return 0
+        return 1 - (dist - REVEAL_R) / (FADE_R - REVEAL_R)
+      }
+
+      /* ── Draw connection lines (layer-matched only) ──────── */
+      ctx.save()
+      ctx.lineWidth = 0.55
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          if (pts[i].layer !== pts[j].layer) continue
+          const dx = pts[i].x - pts[j].x
+          const dy = pts[i].y - pts[j].y
+          const d  = dx * dx + dy * dy
+          if (d > LINE_DIST * LINE_DIST) continue
+          const midX = (pts[i].x + pts[j].x) * 0.5
+          const midY = (pts[i].y + pts[j].y) * 0.5
+          const ma   = mAlpha(midX - mx, midY - my)
+          if (ma <= 0) continue
+          const alpha = (1 - Math.sqrt(d) / LINE_DIST) * 0.11 * ma
+          const [r, g, b] = pts[i].rgb
+          ctx.strokeStyle = `rgba(${r},${g},${b},${alpha})`
+          ctx.beginPath()
+          ctx.moveTo(pts[i].x, pts[i].y)
+          ctx.lineTo(pts[j].x, pts[j].y)
+          ctx.stroke()
+        }
+      }
+      ctx.restore()
+
+      /* ── Draw particles: far → near for correct depth ────── */
+      for (let layer = 0; layer <= 2; layer++) {
+        const glowBlur = [6, 10, 16][layer]
+
+        ctx.save()
+
+        for (const p of pts) {
+          if (p.layer !== layer) continue
+          const pa = mAlpha(p.x - mx, p.y - my)
+          if (pa <= 0) continue
+
+          /* Subtle hue drift: each particle slowly oscillates toward its shift colour */
+          const mix = (Math.sin(time * 0.0005 + p.ph) + 1) * 0.5 * 0.38
+          const [r0, g0, b0] = p.rgb
+          const [r1, g1, b1] = LAYER_SHIFT[layer]
+          const r = Math.round(r0 + (r1 - r0) * mix)
+          const g = Math.round(g0 + (g1 - g0) * mix)
+          const b = Math.round(b0 + (b1 - b0) * mix)
+
+          /* Particles very close to cursor get a brighter punch */
+          const distToCursor = mx < 0 ? Infinity : Math.sqrt((p.x-mx)**2 + (p.y-my)**2)
+          const nearBoost = distToCursor < 80 ? 1 + (1 - distToCursor / 80) * 0.5 : 1
+
+          ctx.shadowBlur  = glowBlur * pa * nearBoost
+          ctx.shadowColor = `rgb(${r},${g},${b})`
+          ctx.fillStyle   = `rgba(${r},${g},${b},${Math.min(1, p.op * pa * nearBoost)})`
+          ctx.beginPath()
+          ctx.arc(p.x, p.y, p.r * nearBoost, 0, Math.PI * 2)
+          ctx.fill()
+        }
+
+        ctx.restore()
+      }
     }
 
-    startLoop()
+    tick()
+
     return () => {
-      stopLoop()
-      observer.disconnect()
+      alive = false
+      cancelAnimationFrame(raf)
+      visObs.disconnect()
       window.removeEventListener('resize', onResize)
-      window.removeEventListener('mousemove', onMouseMove)
-      window.removeEventListener('mouseleave', onMouseLeave)
+      canvas.parentElement?.removeEventListener('mousemove', onMove)
+      canvas.parentElement?.removeEventListener('mouseleave', onLeave)
     }
   }, [])
-
-  /* ── Live chart interval ── */
-  useEffect(() => {
-    const id = setInterval(() => {
-      setChartBars(randomBars())
-      setExecCount(c => c + Math.floor(Math.random() * 12 + 4))
-    }, 2200)
-    return () => clearInterval(id)
-  }, [])
-
-  const formatK = (n: number) => (n / 1000).toFixed(1) + 'K'
 
   return (
     <section className="hero" id="hero">
       <canvas ref={canvasRef} className="hero-canvas" />
 
       <div className="hero-inner">
-        {/* ── Left ── */}
+
+        {/* ── Left: copy ──────────────────────────────────── */}
         <div>
           <motion.div
             className="hero-badge"
@@ -266,7 +373,11 @@ export default function Hero() {
             <div className="hero-title-line">
               <WordAnim text="that" delay={0.28} />
               {' '}
-              <WordAnim text="actually run." delay={0.36} gradient="linear-gradient(90deg, #0ea5e9 0%, #38bdf8 100%)" />
+              <WordAnim
+                text="actually run."
+                delay={0.36}
+                gradient="linear-gradient(90deg, #1A9BE0 0%, #5CB8F0 100%)"
+              />
             </div>
           </h1>
 
@@ -286,75 +397,26 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.9 }}
           >
-            <a href="#cta" className="btn-primary hero-btn-primary">
-              Talk to sales <ArrowRight size={15} />
-            </a>
-            <a href="#showcase" className="btn-ghost">
+            <motion.button className="btn-primary hero-btn-dark" onClick={() => setOpen(true)} whileTap={{ scale: 0.97 }}>
+              Contact Us <ArrowRight size={15} />
+            </motion.button>
+            <motion.a href="#showcase" className="btn-ghost" whileTap={{ scale: 0.97 }}>
               <Play size={14} fill="currentColor" /> See it in action
-            </a>
+            </motion.a>
           </motion.div>
         </div>
 
-        {/* ── Right — performance card ── */}
-        <motion.div
-          className="hero-visual"
-          initial={{ opacity: 0, x: 48, y: 12 }}
-          animate={{ opacity: 1, x: 0, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <div className="hero-card">
-            <div className="hero-card-top-bar" />
+        {/* ── Right: animated workflow ─────────────────────── */}
+        <HeroWorkflow />
 
-            <div className="hero-card-header">
-              <span className="hero-card-title">Workflow Performance</span>
-              <span className="hero-efficiency-chip">
-                <span className="hero-efficiency-arrow">↑</span>
-                20.2% this month
-              </span>
-            </div>
-
-            <div className="hero-chart">
-              {chartBars.map((h, i) => (
-                <motion.div
-                  key={i}
-                  className="chart-bar"
-                  animate={{ height: `${h}%` }}
-                  transition={{ duration: 0.5, ease: 'easeInOut' }}
-                  style={{ background: BAR_COLORS[i] }}
-                />
-              ))}
-            </div>
-
-            <div className="hero-stat-row">
-              <div className="hero-stat">
-                <AnimatePresence mode="wait">
-                  <motion.div key={execCount} className="hero-stat-value"
-                    initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 4 }} transition={{ duration: 0.2 }}
-                    style={{ color: '#1d4ed8' }}
-                  >
-                    {formatK(execCount)}
-                  </motion.div>
-                </AnimatePresence>
-                <div className="hero-stat-label">runs / min</div>
-              </div>
-              <div className="hero-stat">
-                <div className="hero-stat-value" style={{ color: '#0ea5e9' }}>2.3s</div>
-                <div className="hero-stat-label">avg process</div>
-              </div>
-              <div className="hero-stat">
-                <div className="hero-stat-value" style={{ color: '#10b981' }}>99.6%</div>
-                <div className="hero-stat-label">success rate</div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
       </div>
 
       <div className="hero-scroll">
         <svg width="14" height="22" viewBox="0 0 14 22" fill="none">
-          <rect x="1" y="1" width="12" height="20" rx="6" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.35" />
-          <rect x="5.5" y="4" width="3" height="5" rx="1.5" fill="currentColor" fillOpacity="0.5" />
+          <rect x="1" y="1" width="12" height="20" rx="6"
+            stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.35" />
+          <rect x="5.5" y="4" width="3" height="5" rx="1.5"
+            fill="currentColor" fillOpacity="0.5" />
         </svg>
         Scroll to explore
       </div>

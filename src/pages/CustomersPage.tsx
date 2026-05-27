@@ -150,7 +150,7 @@ export default function CustomersPage() {
   const customer = CUSTOMERS[active]
 
   return (
-    <main style={{ paddingTop: 80 }}>
+    <main style={{ paddingTop: 100 }}>
 
       {/* ── Hero ────────────────────────────────── */}
       <section className="pnp-hero">

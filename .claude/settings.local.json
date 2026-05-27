@@ -17,7 +17,23 @@
       "Bash(gh auth *)",
       "Bash(git init *)",
       "Bash(git add *)",
-      "Bash(git commit -m ' *)"
+      "Bash(git commit -m ' *)",
+      "WebFetch(domain:jaspartech.com)",
+      "Bash(sed -n '312,325p' \"C:/Users/Kevin/Documents/GitHub/aptiveon/src/App.css\")",
+      "Bash(sed -n '396,410p' \"C:/Users/Kevin/Documents/GitHub/aptiveon/src/App.css\")",
+      "Bash(sed -n '442,455p' \"C:/Users/Kevin/Documents/GitHub/aptiveon/src/App.css\")",
+      "Bash(git push *)",
+      "WebFetch(domain:habanify.com)",
+      "WebFetch(domain:aptiveon.nurro.link)",
+      "Bash(ffmpeg -i \"c:/Users/Kevin/Videos/Screen Recordings/Screen Recording 2026-05-19 094207.mp4\" -vf \"fps=1\" -q:v 2 \"c:/Users/Kevin/Videos/Screen Recordings/frame_%02d.jpg\")",
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(node -e \"const l = require\\('lucide-react'\\); console.log\\(Object.keys\\(l\\).filter\\(k => k.toLowerCase\\(\\).includes\\('link'\\) || k.toLowerCase\\(\\).includes\\('linked'\\)\\)\\)\")",
+      "Bash(npx vite *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5174/)",
+      "Bash(npx playwright *)",
+      "Bash(node *)",
+      "PowerShell(Start-Process \"http://localhost:5174/\")"
     ]
   }
 }

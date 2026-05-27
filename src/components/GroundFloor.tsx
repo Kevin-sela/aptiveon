@@ -1,56 +1,38 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { ArrowRight, Bot, GitBranch, LayoutDashboard, Workflow } from 'lucide-react'
 
-const pillars = [
+const capabilityCards = [
   {
-    tag: 'Workflow Systems',
-    title: 'The connecting layer',
-    desc: 'Practical systems that link data, workflows, users, and business operations into one coherent engine.',
-    inputs:  ['Documents', 'Databases', 'APIs', 'Operator actions'],
-    outputs: ['Automated pipelines', 'Audit trails', 'Live dashboards'],
-    photo: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=640&q=85&auto=format&fit=crop',
+    number: '02',
+    title: 'Workflow automation',
+    desc: 'Connect approvals, handoffs, documents, and APIs so routine work keeps moving without manual chasing.',
+    Icon: Workflow,
     accent: '#1d4ed8',
-    stat: '14,000+ workflows automated',
   },
   {
-    tag: 'AI Integration',
-    title: 'Intelligence that ships',
-    desc: 'AI that runs on your real data and real processes — not sandboxes. Even AI work is 70% plumbing. We do both.',
-    inputs:  ['Unstructured data', 'User queries', 'Business rules'],
-    outputs: ['Classifications', 'Recommendations', 'Generated reports'],
-    photo: 'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=640&q=85&auto=format&fit=crop',
+    number: '03',
+    title: 'AI integration',
+    desc: 'Apply AI where it has real leverage: search, classification, drafting, copilots, and decision support.',
+    Icon: Bot,
     accent: '#7c3aed',
-    stat: '99.4% cited-answer accuracy',
-  },
-  {
-    tag: 'Internal Tools',
-    title: 'Replace the spreadsheet',
-    desc: 'Build the internal tool your team actually needs. Fast to ship, reliable in production, easy to maintain.',
-    inputs:  ['Raw data', 'Team workflows', 'Legacy processes'],
-    outputs: ['Custom dashboards', 'Approval flows', 'Reporting systems'],
-    photo: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=640&q=85&auto=format&fit=crop',
-    accent: '#059669',
-    stat: '86% analyst-hours saved',
   },
 ]
 
-const containerVariants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.15 } },
-}
+const deliveryModules = [
+  { label: 'Internal tools', Icon: LayoutDashboard, accent: '#059669' },
+  { label: 'Platform modernization', Icon: GitBranch, accent: '#ea580c' },
+  { label: 'Systems integration', Icon: Workflow, accent: '#0f766e' },
+]
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 48 },
-  show:   { opacity: 1, y: 0,  transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] } },
-}
+const outcomes = [
+  'Data sources connected cleanly',
+  'Team workflows made usable',
+  'Automation designed around real operations',
+]
 
 export default function GroundFloor() {
-  const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], [-20, 20])
-
   return (
-    <section className="section ground-floor" ref={ref}>
+    <section className="section ground-floor">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 32, filter: 'blur(8px)' }}
@@ -60,73 +42,116 @@ export default function GroundFloor() {
         >
           <span className="section-tag">What We Build</span>
           <h2 className="section-title">
-            The ground floor.<br />
-            <span className="gf-headline-muted">Everything runs on it.</span>
+            Systems first.<br />
+            <span className="gf-headline-muted">Then the intelligence layer.</span>
           </h2>
           <p className="section-sub">
-            Most engagements start here — practical software systems that connect
-            data, workflows, and people. Even the best AI layer needs solid plumbing underneath.
+            We shaped this section around capabilities instead of vanity metrics:
+            one core foundation, then the layers that make it useful in the real world.
           </p>
         </motion.div>
 
         <motion.div
-          className="gf-pillars"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="show"
+          className="gf-editorial"
+          initial={{ opacity: 0, y: 36 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-6%' }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          {pillars.map((p) => (
-            <motion.div
-              key={p.tag}
-              className="gf-card"
-              variants={cardVariants}
-              whileHover={{ y: -8, transition: { duration: 0.28, ease: 'easeOut' } }}
-              style={{ borderTopColor: p.accent }}
-            >
-              {/* Photo */}
-              <div className="gf-card-photo-wrap">
-                <motion.img
-                  src={p.photo}
-                  alt={p.tag}
-                  className="gf-card-photo"
-                  loading="lazy"
-                  decoding="async"
-                  style={{ y }}
-                  whileHover={{ scale: 1.06 }}
-                  transition={{ duration: 0.5 }}
-                />
-                <div className="gf-card-photo-overlay" style={{ background: `linear-gradient(0deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 60%)` }} />
-                <span className="gf-card-stat" style={{ color: p.accent, borderColor: p.accent + '44', background: p.accent + '0f' }}>
-                  {p.stat}
-                </span>
+          <motion.article
+            className="gf-feature-card"
+            whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
+          >
+            <div className="gf-feature-photo-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&q=85&auto=format&fit=crop"
+                alt="Team designing connected software systems"
+                className="gf-feature-photo"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="gf-feature-photo-overlay" />
+              <div className="gf-feature-badge">
+                <span className="gf-feature-badge-num">01</span>
+                Foundation layer
+              </div>
+            </div>
+
+            <div className="gf-feature-body">
+              <div className="gf-feature-number">01</div>
+              <h3 className="gf-feature-title">Technology consultancy for software that has to work in production.</h3>
+              <p className="gf-feature-desc">
+                We start by fixing the core operating layer: architecture, integrations,
+                data movement, workflow design, and the interfaces people actually use.
+              </p>
+
+              <div className="gf-feature-points">
+                {outcomes.map((point) => (
+                  <div key={point} className="gf-feature-point">
+                    <span className="gf-feature-point-dot" />
+                    {point}
+                  </div>
+                ))}
               </div>
 
-              <div className="gf-card-body">
-                <div className="gf-tag" style={{ color: p.accent }}>{p.tag}</div>
-                <h3 className="gf-title">{p.title}</h3>
-                <p className="gf-desc">{p.desc}</p>
+              <a href="/solutions" className="gf-feature-link">
+                Explore solutions <ArrowRight size={16} />
+              </a>
+            </div>
+          </motion.article>
 
-                <div className="gf-divider" />
-
-                <div className="gf-io">
-                  <div className="gf-io-row">
-                    <span className="gf-io-label">Inputs</span>
-                    <div className="gf-chips">
-                      {p.inputs.map(s => <span key={s} className="gf-chip">{s}</span>)}
-                    </div>
-                  </div>
-                  <div className="gf-arrow">↓</div>
-                  <div className="gf-io-row">
-                    <span className="gf-io-label">Outputs</span>
-                    <div className="gf-chips">
-                      {p.outputs.map(s => <span key={s} className="gf-chip output" style={{ color: p.accent, background: p.accent + '0f', borderColor: p.accent + '33' }}>{s}</span>)}
-                    </div>
-                  </div>
+          <div className="gf-side-stack">
+            {capabilityCards.map((card, index) => (
+              <motion.article
+                key={card.title}
+                className="gf-side-card"
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55, delay: 0.12 + index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
+              >
+                <div className="gf-side-top">
+                  <span className="gf-side-number">{card.number}</span>
+                  <span className="gf-side-icon" style={{ color: card.accent, background: `${card.accent}10` }}>
+                    <card.Icon size={24} />
+                  </span>
                 </div>
+                <h3 className="gf-side-title">{card.title}</h3>
+                <p className="gf-side-desc">{card.desc}</p>
+              </motion.article>
+            ))}
+
+            <motion.article
+              className="gf-wide-card"
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
+            >
+              <div className="gf-wide-header">
+                <span className="gf-side-number">04</span>
+                <h3 className="gf-wide-title">Delivery systems, not isolated features.</h3>
               </div>
-            </motion.div>
-          ))}
+
+              <p className="gf-wide-desc">
+                The work usually spans product surfaces, integration layers, and delivery infrastructure.
+                That is where software starts to feel coherent.
+              </p>
+
+              <div className="gf-wide-modules">
+                {deliveryModules.map((module) => (
+                  <div key={module.label} className="gf-wide-module">
+                    <span className="gf-wide-module-icon" style={{ color: module.accent, background: `${module.accent}10` }}>
+                      <module.Icon size={18} />
+                    </span>
+                    <span>{module.label}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.article>
+          </div>
         </motion.div>
       </div>
     </section>

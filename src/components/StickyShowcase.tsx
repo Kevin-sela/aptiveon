@@ -135,39 +135,6 @@ function SOCScreenshot() {
   )
 }
 
-const TEAM_MEMBERS = [
-  { portrait: 'women/44', name: 'Elara Kim',     role: 'Platform Lead',       tag: 'Platform' },
-  { portrait: 'men/7',    name: 'James Okafor',  role: 'VP Infrastructure',   tag: 'Infra' },
-  { portrait: 'women/68', name: 'Sarah Chen',    role: 'Head of Engineering', tag: 'Core' },
-  { portrait: 'men/22',   name: 'Ryan Torres',   role: 'ML Infra Engineer',   tag: 'AI/ML' },
-  { portrait: 'women/25', name: 'Aisha Torres',  role: 'Software Engineer',   tag: 'Platform' },
-  { portrait: 'men/32',   name: 'Marcus Webb',   role: 'CTO',                 tag: 'Leadership' },
-]
-
-function TeamScreenshot() {
-  return (
-    <div className="sc-mockup sc-team-mockup">
-      <div className="sc-team-photo-grid">
-        {TEAM_MEMBERS.map((m) => (
-          <div key={m.portrait} className="sc-team-photo-card">
-            <img src={`https://randomuser.me/api/portraits/${m.portrait}.jpg`} alt={m.name} />
-            <div className="sc-team-photo-info">
-              <span className="sc-tp-name">{m.name}</span>
-              <span className="sc-tp-role">{m.role}</span>
-              <span className="sc-tp-tag">{m.tag}</span>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="sc-team-bottom-stats">
-        <div className="sc-team-stat"><span className="sc-ts-n">200+</span><span>engineers worldwide</span></div>
-        <div className="sc-team-stat"><span className="sc-ts-n" style={{ color: '#10b981' }}>Day 1</span><span>production access</span></div>
-        <div className="sc-team-stat"><span className="sc-ts-n" style={{ color: '#60a5fa' }}>Remote</span><span>first culture</span></div>
-      </div>
-    </div>
-  )
-}
-
 const slides = [
   {
     number: '01', label: 'Workflow Engine',
@@ -193,14 +160,14 @@ const slides = [
     accent: '#06b6d4',
     Visual: SOCScreenshot,
   },
-  {
+  /* {
     number: '04', label: 'Applied Systems Program',
     title: 'Join the team\nbuilding the future.',
     desc: "Aptiveon's internship program puts you on real systems used by enterprise clients worldwide. Ship on day one.",
     features: ['Paid positions available', 'Remote-first culture', 'Senior engineer mentorship', 'Production access week one'],
     accent: '#10b981',
     Visual: TeamScreenshot,
-  },
+  }, */
 ]
 
 interface SlideProps {

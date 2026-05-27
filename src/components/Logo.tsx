@@ -27,7 +27,7 @@ export function AptiveonLogo({ size = 40 }: LogoProps) {
           <stop offset="0%"   stopColor="#ff2d55" />
           <stop offset="28%"  stopColor="#ff6b81" />
           <stop offset="54%"  stopColor="#c084fc" />
-          <stop offset="76%"  stopColor="#0ea5e9" />
+          <stop offset="76%"  stopColor="#1A9BE0" />
           <stop offset="100%" stopColor="#1a1a2e" />
         </linearGradient>
 
@@ -35,7 +35,7 @@ export function AptiveonLogo({ size = 40 }: LogoProps) {
         <linearGradient id={G2} x1="20" y1="0" x2="80" y2="118" gradientUnits="userSpaceOnUse">
           <stop offset="0%"   stopColor="#ff9fb3" />
           <stop offset="40%"  stopColor="#818cf8" />
-          <stop offset="100%" stopColor="#38bdf8" />
+          <stop offset="100%" stopColor="#5CB8F0" />
         </linearGradient>
 
         <filter id={BL} x="-30%" y="-30%" width="160%" height="160%">
@@ -45,7 +45,7 @@ export function AptiveonLogo({ size = 40 }: LogoProps) {
         {/* Coral-to-sky ambient aura */}
         <radialGradient id={AU} cx="50%" cy="44%" r="52%">
           <stop offset="0%"   stopColor="#ff2d55" stopOpacity="0.18" />
-          <stop offset="55%"  stopColor="#0ea5e9" stopOpacity="0.10" />
+          <stop offset="55%"  stopColor="#1A9BE0" stopOpacity="0.10" />
           <stop offset="100%" stopColor="#c084fc" stopOpacity="0"    />
         </radialGradient>
       </defs>

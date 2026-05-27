@@ -3,10 +3,10 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 
 const metrics = [
-  { value: '99.99%', label: 'Uptime SLA',       accent: '#1d4ed8' },
-  { value: '<50ms',  label: 'API latency',       accent: '#0ea5e9' },
-  { value: '0',      label: 'Downtime deploys',  accent: '#10b981' },
-  { value: '∞',      label: 'Auto-scaling',      accent: '#7c3aed' },
+  { value: 'Reliable', label: 'Operational foundations', accent: '#1d4ed8' },
+  { value: 'Secure', label: 'Access and audit controls', accent: '#1A9BE0' },
+  { value: 'Flexible', label: 'Integration-ready delivery', accent: '#10b981' },
+  { value: 'Scalable', label: 'Designed for growth', accent: '#7c3aed' },
 ]
 
 const checks = [
@@ -30,7 +30,6 @@ export default function InProduction() {
 
       <div className="container">
         <div className="ip-split">
-          {/* ── Left content ── */}
           <motion.div
             className="ip-content"
             initial={{ opacity: 0, x: -40, filter: 'blur(10px)' }}
@@ -100,7 +99,6 @@ export default function InProduction() {
             </motion.a>
           </motion.div>
 
-          {/* ── Right photo ── */}
           <motion.div
             className="ip-photo-wrap"
             initial={{ opacity: 0, x: 48, filter: 'blur(12px)' }}
@@ -109,14 +107,13 @@ export default function InProduction() {
             transition={{ duration: 1.0, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           >
             <motion.img
-              src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=85&auto=format&fit=crop"
-              alt="Server infrastructure"
+              src="https://images.unsplash.com/photo-1629904853716-f0bc54eea481?w=1200&q=85&auto=format&fit=crop"
+              alt="Modern data centre infrastructure"
               className="ip-photo"
               style={{ y: imgY }}
             />
             <div className="ip-photo-overlay" />
 
-            {/* floating status badge */}
             <motion.div
               className="ip-status-badge"
               animate={{ y: [0, -6, 0] }}
@@ -126,23 +123,22 @@ export default function InProduction() {
               All systems operational
             </motion.div>
 
-            {/* floating uptime card */}
             <motion.div
               className="ip-uptime-card"
               animate={{ y: [0, 5, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1.2 }}
             >
-              <div className="ip-uptime-label">30-day uptime</div>
+              <div className="ip-uptime-label">Delivery profile</div>
               <div className="ip-uptime-bar">
                 {Array.from({ length: 30 }).map((_, i) => (
                   <div
                     key={i}
                     className="ip-uptime-seg"
-                    style={{ opacity: i === 14 ? 0.25 : 1 }}
+                    style={{ opacity: i > 24 ? 0.45 : 1 }}
                   />
                 ))}
               </div>
-              <div className="ip-uptime-pct">99.99%</div>
+              <div className="ip-uptime-pct">Ready for real environments</div>
             </motion.div>
           </motion.div>
         </div>

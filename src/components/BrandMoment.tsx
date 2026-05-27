@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion'
-import aptiveonLogo from '../assets/aptiveon-logo-v3.svg'
+import Logo1 from './Logo1'
 
-const STATS = [
-  { value: '9+',     label: 'enterprise customers' },
-  { value: '87K+',   label: 'events per day' },
-  { value: '99.9%',  label: 'platform uptime' },
-  { value: '4.2M+',  label: 'documents indexed' },
+const PILLARS = [
+  { value: '01', label: 'workflow systems' },
+  { value: '02', label: 'AI integration' },
+  { value: '03', label: 'internal tools' },
+  { value: '04', label: 'delivery infrastructure' },
 ]
 
 export default function BrandMoment() {
@@ -27,25 +27,22 @@ export default function BrandMoment() {
         viewport={{ once: true, margin: '-10%' }}
         transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
       >
-        {/* Pulsating logo mark */}
         <div className="brand-mark">
-          {/* Staggered pulse rings */}
           <div className="brand-pulse-ring brand-pulse-ring-1" />
           <div className="brand-pulse-ring brand-pulse-ring-2" />
           <div className="brand-pulse-ring brand-pulse-ring-3" />
 
-          <motion.img
-            src={aptiveonLogo}
-            alt="Aptiveon"
+          <motion.div
             className="brand-logo-full"
             whileHover={{ scale: 1.03 }}
             transition={{ duration: 0.4, ease: 'easeOut' }}
-          />
+          >
+            <Logo1 height={220} textColor="#ffffff" dividerColor="rgba(255,255,255,0.25)" />
+          </motion.div>
         </div>
 
         <p className="brand-tagline">Build systems that never stop.</p>
 
-        {/* Stats row */}
         <motion.div
           className="brand-stats-row"
           initial={{ opacity: 0, y: 20 }}
@@ -53,7 +50,7 @@ export default function BrandMoment() {
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.3 }}
         >
-          {STATS.map((s, i) => (
+          {PILLARS.map((s, i) => (
             <motion.div
               key={s.label}
               className="brand-stat"
@@ -69,7 +66,7 @@ export default function BrandMoment() {
         </motion.div>
 
         <div className="brand-team-row">
-          {['women/44','men/32','women/68','men/7','women/25','men/22','women/9'].map((p, i) => (
+          {['women/44', 'men/32', 'women/68', 'men/7', 'women/25', 'men/22', 'women/9'].map((p, i) => (
             <motion.div
               key={p}
               className="brand-team-avatar"
@@ -89,7 +86,7 @@ export default function BrandMoment() {
             viewport={{ once: true }}
             transition={{ delay: 1.1, duration: 0.5 }}
           >
-            200+ engineers worldwide
+            Strategy, product, and engineering in one delivery loop
           </motion.span>
         </div>
       </motion.div>

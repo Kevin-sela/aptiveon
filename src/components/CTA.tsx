@@ -1,11 +1,4 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, Shield, Zap, Users } from 'lucide-react'
-
-const PROOF_STATS = [
-  { icon: Users,  value: '86K+', label: 'Teams worldwide' },
-  { icon: Zap,    value: '87.4K', label: 'Events per day' },
-  { icon: Shield, value: 'SOC 2', label: 'Type II certified' },
-]
 
 const TRUST_BADGES = [
   'No credit card required',
@@ -62,7 +55,7 @@ export default function CTA() {
             infrastructure who trust Aptiveon with production-grade AI workflows.
           </motion.p>
 
-          <motion.div
+          {/* <motion.div
             className="cta-proof-strip"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -76,22 +69,22 @@ export default function CTA() {
                 <span className="cta-proof-label">{s.label}</span>
               </div>
             ))}
-          </motion.div>
+          </motion.div> */}
 
-          <motion.div
+          {/* <motion.div
             className="cta-actions"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.38 }}
           >
-            <a href="#" className="btn-primary cta-btn-primary">
+            <motion.a href="#" className="btn-primary cta-btn-primary" whileTap={{ scale: 0.97 }}>
               Start building free <ArrowRight size={16} />
-            </a>
-            <a href="/customers" className="btn-ghost">
+            </motion.a>
+            <motion.a href="/customers" className="btn-ghost" whileTap={{ scale: 0.97 }}>
               See customer stories
-            </a>
-          </motion.div>
+            </motion.a>
+          </motion.div> */}
 
           <motion.div
             className="cta-badges"

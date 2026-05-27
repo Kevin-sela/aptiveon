@@ -27,7 +27,7 @@ const cards = [
     title: 'Enterprise Security',
     desc: 'SOC 2 Type II certified. End-to-end encryption, role-based access, and audit logs on every action.',
     photo: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=640&q=85&auto=format&fit=crop',
-    accent: '#0ea5e9',
+    accent: '#1A9BE0',
   },
   {
     icon: Cloud,

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
+import { useContactModal } from './ContactModal'
 
 const phases = [
   {
@@ -17,6 +18,8 @@ const phases = [
 ]
 
 export default function RealSystems() {
+  const { setOpen } = useContactModal()
+
   return (
     <section className="section real-systems-section">
       <div className="container">
@@ -39,9 +42,14 @@ export default function RealSystems() {
               One project, end to end. You scope it, build it, put it in front of a real user,
               and write up what you learned. No tickets. No busywork.
             </p>
-            <a href="#cta" className="btn-primary" style={{ marginTop: 24 }}>
+            <button
+              type="button"
+              className="btn-primary"
+              style={{ marginTop: 24 }}
+              onClick={() => setOpen(true)}
+            >
               Start a project <ArrowRight size={16} />
-            </a>
+            </button>
           </motion.div>
 
           <motion.div

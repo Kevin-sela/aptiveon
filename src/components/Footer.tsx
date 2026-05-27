@@ -1,5 +1,4 @@
 import { Globe, Link, Share2 } from 'lucide-react'
-import aptiveonLogo from '../assets/aptiveon-logo-v3.svg'
 
 const links = {
   Products: ['Workflow Engine', 'AI Assistant', 'SOC Automation', 'Analytics'],
@@ -14,7 +13,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <div className="footer-brand-logo">
-              <img src={aptiveonLogo} alt="Aptiveon" className="footer-logo-img" />
+              <img src="/logo.png" alt="Aptiveon" className="footer-logo-img" />
             </div>
             <p>
               Build systems that actually work. Intelligent automation for teams that
