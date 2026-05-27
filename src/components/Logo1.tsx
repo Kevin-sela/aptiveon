@@ -39,7 +39,7 @@ export default function Logo1({ height = 64, textColor = '#000000', dividerColor
 
       {/* Vertical divider */}
       <line
-        x1="1440" y1="330" x2="1440" y2="1270"
+        x1="1525" y1="330" x2="1525" y2="1270"
         stroke={dividerColor}
         strokeWidth="24"
         strokeLinecap="round"
